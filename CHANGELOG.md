@@ -6,7 +6,7 @@
 
 - macOS 桌面版（Electron 45 壳）：复用 `src/LottiePlayer/wwwroot/player.html`，支持拖放 JSON、启动文件注入、访达「打开方式」、单实例与原生全屏
 - `package.json` 打包配置：electron-builder 产出 universal dmg/zip（`identity: null`，未签名）
-- GitHub Actions 工作流 `.github/workflows/mac-build.yml`：在 macOS 构建机生成 `icon.icns` 并出包，支持手动触发与 `v*` 标签触发
+- GitHub Actions 工作流 `.github/workflows/mac-build.yml`：在 macOS 构建机生成 `icon.icns` 并出包，支持手动触发与 `v*` 标签触发；标签构建自动把 dmg/zip 发布到对应 GitHub Release（Actions artifact 配额不足时的稳妥通道）
 - 应用图标源图 `src/LottiePlayer/icon/icon_1024.png`，供 macOS 转换 icns
 
 ### 变更

@@ -29,7 +29,7 @@ lottie-player/
 
 **数据流**：拖入文件或文件对话框 → `FileReader.readAsText` → `JSON.parse` → `isLottie` 校验 → `normalizeLottie` 内存补全宽高 → 存入 `items[]` → `selectItem` → `lottie.loadAnimation`（SVG 渲染器）。命令行或访达启动的文件由宿主侧读成文本，以 `loadFile` 消息经各自通道（WebView2 `PostWebMessageAsJson` / Electron `webContents.send`）交给页面走同一条 `addJsonText` 路径。
 
-**发布形态**：Windows 用 `dotnet publish` 产出 `LottiePlayer.exe`（约 1.4 MB）+ `wwwroot/`，两者必须放同一目录；macOS 由 `.github/workflows/mac-build.yml` 在 macOS 构建机用 `electron-builder` 产出 universal 的 `.dmg` 与 `.zip`（未签名），包内包含 Electron 壳与同一份 `wwwroot/`。
+**发布形态**：Windows 用 `dotnet publish` 产出 `LottiePlayer.exe`（约 1.4 MB）+ `wwwroot/`，两者必须放同一目录；macOS 由 `.github/workflows/mac-build.yml` 在 macOS 构建机用 `electron-builder` 产出 universal 的 `.dmg`（约 217 MB）与 `.zip`（约 209 MB，未签名），包内包含 Electron 壳与同一份 `wwwroot/`；推送 `v*` 标签时由工作流发布到 GitHub Release，不依赖 Actions artifact 存储配额。
 
 ## 关键问题与方案
 

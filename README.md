@@ -32,7 +32,7 @@ macOS：
 
 Windows：把 `LottiePlayer.exe` 与同目录的 `wwwroot/` 一起分发，双击 exe 即可（`wwwroot/` 内含播放页面与 lottie 库，缺少会提示并退出）。
 
-macOS：从 GitHub Actions 的 `mac-build` 产物下载 `.dmg` 或 `.zip`（`lottie-player-macos-universal`），拖入“应用程序”后右键打开。
+macOS：在 GitHub Releases（`v1.1.0` 及以后标签）下载 `Lottie 播放器-…-universal.dmg` 或 `.zip`，拖入“应用程序”后右键打开。构建机同时会尝试上传 Actions artifact；若账号 artifact 配额已满，以 Release 附件为准。
 
 ## 从源码构建
 

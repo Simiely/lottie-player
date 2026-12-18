@@ -7,7 +7,7 @@ on:
       - 'v*'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-mac:
@@ -44,9 +44,23 @@ jobs:
         run: ls -lh electron/dist
 
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: lottie-player-macos-universal
           path: |
             electron/dist/*.dmg
             electron/dist/*.zip
           if-no-files-found: error
+
+      - name: Publish GitHub Release assets
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Lottie 播放器 ${{ github.ref_name }}
+          body: |
+            桌面版 Lottie 播放器（Windows / macOS）。
+            macOS 包为 universal（Apple Silicon + Intel）、未签名；首次打开请右键「打开」，或执行 `xattr -cr "/Applications/Lottie 播放器.app"`。
+          files: |
+            electron/dist/*.dmg
+            electron/dist/*.zip
