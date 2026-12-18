@@ -13,6 +13,7 @@
 
 - `player.html` 增加 `host` 适配层：优先 Electron `window.desktopBridge`，其次 WebView2，纯浏览器打开时为空操作
 - macOS 快捷键提示：`⌃⌘F` 全屏，其余（空格、Esc、← →）与 Windows 一致
+- `dist:mac` / `dist:win` 显式加 `--publish never`：标签构建时 electron-builder 不再尝试隐式发布到 GitHub Release
 
 ### 文档
 
