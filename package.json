@@ -1,0 +1,51 @@
+{
+  "name": "lottie-player",
+  "productName": "Lottie 播放器",
+  "version": "1.1.0",
+  "description": "Windows / macOS 桌面 Lottie 播放器：拖放 JSON 即播，内置 lottie-web",
+  "main": "electron/main.js",
+  "private": true,
+  "author": "Simiely",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.simiely.lottieplayer",
+    "productName": "Lottie 播放器",
+    "directories": {
+      "output": "electron/dist",
+      "buildResources": "electron/build"
+    },
+    "files": [
+      "electron/main.js",
+      "electron/preload.js",
+      "src/LottiePlayer/wwwroot/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "electron/build/icon.icns",
+      "identity": null,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["universal"]
+        },
+        {
+          "target": "zip",
+          "arch": ["universal"]
+        }
+      ]
+    },
+    "win": {
+      "icon": "src/LottiePlayer/icon/LottiePlayer.ico",
+      "target": ["dir"]
+    }
+  }
+}

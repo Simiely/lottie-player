@@ -26,7 +26,7 @@ related: []
 ## 架构与规则
 
 - [渲染与数据修正](rendering.md) — Lottie 加载前校验、宽高补全与渲染器配置
-- [桌面壳与消息通道](desktop-shell.md) — WinForms 托管 WebView2、虚拟域名、消息协议
+- [桌面壳与消息通道](desktop-shell.md) — WebView2 与 Electron 双宿主职责、虚拟域名、消息协议
 
 ## 坑位
 

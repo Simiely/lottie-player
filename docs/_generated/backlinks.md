@@ -21,6 +21,6 @@ related: []
 |---|---|---|---|
 | `docs.desktop-shell` | [WebView2 不设 AllowExternalDrop 就收不到外部拖入文件](../pitfalls/webview2-external-drop.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/webview2-external-drop.md` |
 | `docs.desktop-shell` | [WebView2 不设 AllowExternalDrop 就收不到外部拖入文件](../pitfalls/webview2-external-drop.md) | see-also | `docs/pitfalls/webview2-external-drop.md` |
-| `docs.desktop-shell` | [渲染与数据修正：Lottie 加载前的内存规范化](../rendering.md) | see-also | `docs/rendering.md` |
+| `docs.rendering` | [桌面壳与消息通道：WebView2 与 Electron 双宿主约定](../desktop-shell.md) | see-also | `docs/desktop-shell.md` |
 | `docs.rendering` | [Lottie 缺 w/h 会让 lottie-web 画成空白且不报错](../pitfalls/lottie-missing-wh.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/lottie-missing-wh.md` |
 | `docs.rendering` | [Lottie 缺 w/h 会让 lottie-web 画成空白且不报错](../pitfalls/lottie-missing-wh.md) | see-also | `docs/pitfalls/lottie-missing-wh.md` |

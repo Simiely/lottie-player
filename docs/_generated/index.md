@@ -34,7 +34,7 @@ related: []
 
 | 页面 | kind | status | owner | tier | source |
 |---|---|---|---|---|---|
-| [桌面壳与消息通道：WinForms 托管 WebView2 的约定](../desktop-shell.md) | note | active | @simiely | normal | `src/LottiePlayer/PlayerForm.cs` |
+| [桌面壳与消息通道：WebView2 与 Electron 双宿主约定](../desktop-shell.md) | note | active | @simiely | normal | `src/LottiePlayer/PlayerForm.cs` |
 | [渲染与数据修正：Lottie 加载前的内存规范化](../rendering.md) | note | active | @simiely | normal | `src/LottiePlayer/wwwroot/player.html` |
 
 ## Pitfalls
@@ -48,7 +48,7 @@ related: []
 
 | id | 标题 | type | kind | status |
 |---|---|---|---|---|
-| `docs.desktop-shell` | [桌面壳与消息通道：WinForms 托管 WebView2 的约定](../desktop-shell.md) | explanation | note | active |
+| `docs.desktop-shell` | [桌面壳与消息通道：WebView2 与 Electron 双宿主约定](../desktop-shell.md) | explanation | note | active |
 | `docs.index` | [文档索引](../index.md) | reference | index | active |
 | `docs.pitfalls.lottie-missing-wh` | [Lottie 缺 w/h 会让 lottie-web 画成空白且不报错](../pitfalls/lottie-missing-wh.md) | explanation | pitfall | resolved |
 | `docs.pitfalls.webview2-external-drop` | [WebView2 不设 AllowExternalDrop 就收不到外部拖入文件](../pitfalls/webview2-external-drop.md) | explanation | pitfall | resolved |

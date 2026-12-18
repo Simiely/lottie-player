@@ -12,7 +12,7 @@ defines: rendering-normalization
 source_type: code
 source: src/LottiePlayer/wwwroot/player.html
 last_reviewed: 2026-12-18
-related: ["docs.desktop-shell:see-also"]
+related: []
 ---
 # 渲染与数据修正：Lottie 加载前的内存规范化
 
@@ -32,6 +32,10 @@ related: ["docs.desktop-shell:see-also"]
 - 渲染器固定为 `svg`，`preserveAspectRatio: xMidYMid meet`，`progressiveLoad: false`，`hideOnTransparent: false`
 - 帧号换算以 `animationData.ip` 为偏移：进度条的第 0 帧对应 `ip`，逐帧操作走 `goToAndStop`
 - 播放速度、循环开关直接改动画实例属性，切换文件时沿用当前控制条状态
+
+## 宿主适配
+
+页面不直接调用桌面壳 API：入口处 `host` 适配层优先取 `window.desktopBridge`（Electron preload 注入），其次取 `window.chrome.webview`（WebView2），两者都没有时退化为空操作。全屏快捷键在 Windows 为 `F11`，macOS 为 `⌃⌘F`；`Esc` 始终发送 `exitFullScreen`。宿主消息 `loadFile` 与拖放共用 `addJsonText` 入口。宿主细节见 [桌面壳与消息通道](desktop-shell.md)。
 
 ## 边界
 

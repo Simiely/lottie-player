@@ -167,7 +167,7 @@
   <div class="topbar">
     <div class="logo"><span class="dot"></span>Lottie 播放器</div>
     <div class="spacer"></div>
-    <span class="hint">F11 全屏 · 空格 播放/暂停 · ← → 逐帧</span>
+    <span class="hint" id="shortcutHint">F11 全屏 · 空格 播放/暂停 · ← → 逐帧</span>
     <button id="btnOpen">打开 JSON…</button>
     <input id="fileInput" type="file" accept=".json,application/json" multiple hidden>
   </div>
@@ -236,6 +236,31 @@
 <script>
 (function () {
   'use strict';
+
+  /* ===== 桌面宿主适配 =====
+     Windows：WebView2 通过 chrome.webview 提供消息通道（PlayerForm.cs）。
+     macOS：Electron 通过 preload 注入 window.desktopBridge（electron/preload.js）。
+     纯浏览器打开时两者都不存在，拖放与文件选择仍可用，只是全屏消息为空操作。 */
+  var host = (function () {
+    if (window.desktopBridge) {
+      return {
+        platform: window.desktopBridge.platform || 'electron',
+        post: function (msg) { window.desktopBridge.postMessage(msg); },
+        onMessage: function (cb) { window.desktopBridge.onMessage(cb); }
+      };
+    }
+    if (window.chrome && window.chrome.webview) {
+      return {
+        platform: 'win32',
+        post: function (msg) { window.chrome.webview.postMessage(msg); },
+        onMessage: function (cb) {
+          window.chrome.webview.addEventListener('message', function (e) { cb(e.data); });
+        }
+      };
+    }
+    return { platform: 'web', post: function () {}, onMessage: function () {} };
+  })();
+  var isMacHost = host.platform === 'darwin';
 
   /* ===== 元素 ===== */
   var $ = function (id) { return document.getElementById(id); };
@@ -580,17 +605,21 @@
   });
 
   /* ===== 键盘 ===== */
+  var shortcutHint = $('shortcutHint');
+  if (isMacHost && shortcutHint) shortcutHint.textContent = '⌃⌘F 全屏 · 空格 播放/暂停 · ← → 逐帧';
+
   window.addEventListener('keydown', function (e) {
+    var isFullscreenKey = (e.code === 'F11') || (isMacHost && e.metaKey && e.ctrlKey && e.code === 'KeyF');
     if (e.target && (e.target.tagName === 'INPUT' && e.target.type !== 'range' || e.target.tagName === 'SELECT')) {
-      if (e.code !== 'F11') return;
+      if (!isFullscreenKey) return;
     }
-    if (e.code === 'F11') {
+    if (isFullscreenKey) {
       e.preventDefault();
-      if (window.chrome && window.chrome.webview) window.chrome.webview.postMessage({ type: 'toggleFullScreen' });
+      host.post({ type: 'toggleFullScreen' });
       return;
     }
     if (e.code === 'Escape') {
-      if (window.chrome && window.chrome.webview) window.chrome.webview.postMessage({ type: 'exitFullScreen' });
+      host.post({ type: 'exitFullScreen' });
       return;
     }
     if (!anim) return;
@@ -606,18 +635,15 @@
     }
   });
 
-  /* ===== 来自桌面壳的消息（启动参数带进来的文件） ===== */
-  if (window.chrome && window.chrome.webview) {
-    window.chrome.webview.addEventListener('message', function (e) {
-      var msg = e.data;
-      if (!msg || msg.type !== 'loadFile') return;
-      var seq = ++loadSeq;
-      if (addJsonText(msg.name, msg.text)) {
-        renderList();
-        selectItem(items.length - 1);
-      }
-    });
-  }
+  /* ===== 来自桌面壳的消息（启动参数 / 访达打开带进来的文件） ===== */
+  host.onMessage(function (msg) {
+    if (!msg || msg.type !== 'loadFile') return;
+    loadSeq++;
+    if (addJsonText(msg.name, msg.text)) {
+      renderList();
+      selectItem(items.length - 1);
+    }
+  });
 })();
 </script>
 </body>
