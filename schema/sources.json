@@ -1,0 +1,33 @@
+{
+  "_comment": "真源映射：truth 从源码抽取标识符，docs 是被校验的文档；真源变更时要求同一 PR 至少改动一篇映射文档。文档里引用代码标识符时沿用默认 token_pattern（snake_case）。",
+  "code": [
+    {
+      "truth": "src/LottiePlayer/wwwroot/player.html",
+      "patterns": [
+        "function\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(",
+        "id=\"([A-Za-z0-9_-]+)\""
+      ],
+      "docs": [
+        "docs/rendering.md",
+        "docs/pitfalls/lottie-missing-wh.md"
+      ],
+      "co_change": true,
+      "co_change_docs": ["docs/rendering.md"],
+      "allowlist": ["data_failed", "sequence_0"]
+    },
+    {
+      "truth": "src/LottiePlayer/PlayerForm.cs",
+      "patterns": [
+        "(?:private|public|internal|protected)\\s+(?:static\\s+)?(?:async\\s+)?(?:Task|void|bool|string|int)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\("
+      ],
+      "docs": [
+        "docs/desktop-shell.md",
+        "docs/pitfalls/webview2-external-drop.md"
+      ],
+      "co_change": true,
+      "co_change_docs": ["docs/desktop-shell.md"],
+      "allowlist": ["sequence_0"]
+    }
+  ],
+  "knowledge": []
+}
