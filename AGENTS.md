@@ -1,6 +1,6 @@
 # AGENTS.md · lottie-player 项目规则
 
-> 📌 **文档基线**：2026-12-18（`initial`）—— 按 knowledge-base 单项目规范 v3.0.0 完成四件套与机器层
+> 📌 **文档基线**：2026-12-18（`b136869`）—— 按 knowledge-base 单项目规范 v3.0.0 完成四件套与机器层
 > **更新文档/代码后，请更新此行**（日期 + 新 commit hash），并在 CHANGELOG 追加版本
 
 本仓库是 lottie-player：Windows 桌面版 Lottie 播放器。回答相关问题前先读这份，再读 [docs/index.md](docs/index.md)。
