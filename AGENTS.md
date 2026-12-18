@@ -1,6 +1,6 @@
 # AGENTS.md · lottie-player 项目规则
 
-> 📌 **文档基线**：2026-12-18（`b6f0d4d`）—— 新增 macOS Electron 壳、mac-build 打包工作流与 --publish never 修正（v1.1.0）
+> 📌 **文档基线**：2026-12-18（`535874c`）—— 新增 macOS Electron 壳、mac-build 工作流与 Release 发布（v1.1.0）
 > **更新文档/代码后，请更新此行**（日期 + 新 commit hash），并在 CHANGELOG 追加版本
 
 本仓库是 lottie-player：Windows 与 macOS 桌面版 Lottie 播放器。回答相关问题前先读这份，再读 [docs/index.md](docs/index.md)。
