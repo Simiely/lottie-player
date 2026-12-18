@@ -1,25 +1,5 @@
 # CHANGELOG
 
-## v1.1.0 — 2026-12-18
-
-### 新增
-
-- macOS 桌面版（Electron 45 壳）：复用 `src/LottiePlayer/wwwroot/player.html`，支持拖放 JSON、启动文件注入、访达「打开方式」、单实例与原生全屏
-- `package.json` 打包配置：electron-builder 产出 universal dmg/zip（`identity: null`，未签名）
-- GitHub Actions 工作流 `.github/workflows/mac-build.yml`：在 macOS 构建机生成 `icon.icns` 并出包，支持手动触发与 `v*` 标签触发；标签构建自动把 dmg/zip 发布到对应 GitHub Release（Actions artifact 配额不足时的稳妥通道）
-- 应用图标源图 `src/LottiePlayer/icon/icon_1024.png`，供 macOS 转换 icns
-
-### 变更
-
-- `player.html` 增加 `host` 适配层：优先 Electron `window.desktopBridge`，其次 WebView2，纯浏览器打开时为空操作
-- macOS 快捷键提示：`⌃⌘F` 全屏，其余（空格、Esc、← →）与 Windows 一致
-- `dist:mac` / `dist:win` 显式加 `--publish never`：标签构建时 electron-builder 不再尝试隐式发布到 GitHub Release
-
-### 文档
-
-- 更新 `README.md`、`DEVELOPMENT.md`、`docs/desktop-shell.md`、`docs/rendering.md` 与 `schema/agents.template.md`
-- `schema/sources.json` 增加 Electron 壳的真源映射；CI 触发路径纳入 `electron/**` 与 `package.json`
-
 ## v1.0.0 — 2026-12-18
 
 ### 新增

@@ -27,18 +27,6 @@
       "co_change": true,
       "co_change_docs": ["docs/desktop-shell.md"],
       "allowlist": ["sequence_0"]
-    },
-    {
-      "truth": "electron/main.js",
-      "patterns": [
-        "function\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\("
-      ],
-      "docs": [
-        "docs/desktop-shell.md"
-      ],
-      "co_change": true,
-      "co_change_docs": ["docs/desktop-shell.md"],
-      "allowlist": ["icon_1024"]
     }
   ],
   "knowledge": []

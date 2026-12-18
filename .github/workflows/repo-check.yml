@@ -12,9 +12,6 @@ on:
       - 'CHANGELOG.md'
       - 'llms.txt'
       - 'src/**'
-      - 'electron/**'
-      - 'package.json'
-      - 'package-lock.json'
   push:
     branches: [main]
   workflow_dispatch:

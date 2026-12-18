@@ -21,7 +21,7 @@
 
 ### explanation
 
-- [桌面壳与消息通道：WebView2 与 Electron 双宿主约定](./docs/desktop-shell.md) — 两个桌面壳如何托管同一份播放页面、映射本地资源、接收拖放、注入启动文件并响应全屏消息。
+- [桌面壳与消息通道：WinForms 托管 WebView2 的约定](./docs/desktop-shell.md) — 桌面壳如何映射本地资源、接收外部拖放、注入启动文件并响应全屏消息。
 - [渲染与数据修正：Lottie 加载前的内存规范化](./docs/rendering.md) — 播放页面如何校验、补全 Lottie JSON 的宽高字段，并用 lottie-web 的 SVG 渲染器播放。
 
 ## Pitfalls
